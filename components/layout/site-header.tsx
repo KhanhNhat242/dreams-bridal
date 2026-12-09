@@ -11,47 +11,42 @@ import { navItems, site } from '@/content/site'
 import logoMark from '@/public/images/brand/logo-mark-dark.png'
 import logoName from '@/public/images/brand/logo-name-dark.png'
 
-/** UI-01: header cố định nền trắng, viền mảnh; menu mobile dùng antd Drawer. */
+/** UI-01: header cố định — trong suốt khi đứng ở đầu hero, nền trắng kẻ đen ngay khi bắt đầu cuộn; menu mobile dùng antd Drawer. */
 export function SiteHeader() {
   const [open, setOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
+  // Đứng yên ở đầu trang có hero (#trang-chu): nền trong suốt, hoà vào ảnh nền hero phía dưới.
+  // Bắt đầu cuộn (nội dung hero sẽ trượt vào dưới header) hoặc trang không có hero: nền trắng + kẻ đen trượt xuống.
+  const [solid, setSolid] = useState(false)
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8)
+    const onScroll = () => setSolid(!document.getElementById('trang-chu') || window.scrollY > 8)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
   return (
-    <header
-      className={`sticky top-0 z-40 h-(--header-h) border-b bg-white transition-colors duration-300 ${
-        scrolled ? 'border-ink' : 'border-line'
-      }`}
-    >
-      <Container className="flex h-full items-center justify-between">
+    <header className="sticky top-0 z-40 h-(--header-h)">
+      {/* Lớp nền trắng: trượt từ trên xuống khi bắt đầu cuộn, thu lên khi quay về đầu trang */}
+      <span
+        aria-hidden
+        className={`absolute inset-0 -z-10 origin-top border-b bg-white transition-[transform,border-color] duration-500 ease-editorial motion-reduce:transition-none ${
+          solid ? 'scale-y-100 border-ink' : 'scale-y-0 border-transparent'
+        }`}
+      />
+      {/* Desktop: lưới 3 cột — 3 mục trái | logo chính giữa | 3 mục phải, cả 2 nhóm dồn sát về phía logo. Mobile: logo trái, nút Menu phải. */}
+      <Container className="flex h-full items-center justify-between lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:gap-8 xl:gap-12">
+        <nav aria-label="Điều hướng – giới thiệu" className="hidden lg:block">
+          <NavList items={navItems.slice(0, 3)} className="justify-end" />
+        </nav>
+
         <Link href="#trang-chu" aria-label="Dreams Bridal – về đầu trang" className="flex min-h-11 items-center gap-3">
-          <Image src={logoMark} alt="" className="h-8 w-auto lg:h-10" preload />
-          <Image src={logoName} alt="Dreams Bridal" className="h-[0.9rem] w-auto lg:h-[1.15rem]" preload />
+          <Image src={logoMark} alt="" className="h-8 w-auto lg:h-9 xl:h-10" preload />
+          <Image src={logoName} alt="Dreams Bridal" className="h-[0.9rem] w-auto lg:h-4 xl:h-[1.15rem]" preload />
         </Link>
 
-        <nav aria-label="Điều hướng chính" className="hidden lg:block">
-          <ul className="flex items-center gap-10 xl:gap-12">
-            {navItems.map((item) => (
-              <li key={item.href}>
-                <Link
-                  href={item.href}
-                  className="group relative flex min-h-11 items-center text-[0.8125rem] font-medium uppercase tracking-[0.18em] text-ink"
-                >
-                  {item.label}
-                  <span
-                    aria-hidden
-                    className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-ink transition-transform duration-500 ease-editorial group-hover:scale-x-100"
-                  />
-                </Link>
-              </li>
-            ))}
-          </ul>
+        <nav aria-label="Điều hướng – nội dung và liên hệ" className="hidden lg:block">
+          <NavList items={navItems.slice(3)} />
         </nav>
 
         <button
@@ -113,5 +108,26 @@ export function SiteHeader() {
         </nav>
       </Drawer>
     </header>
+  )
+}
+
+function NavList({ items, className = '' }: { items: readonly (typeof navItems)[number][]; className?: string }) {
+  return (
+    <ul className={`flex items-center gap-5 xl:gap-9 2xl:gap-12 ${className}`}>
+      {items.map((item) => (
+        <li key={item.href}>
+          <Link
+            href={item.href}
+            className="group relative flex min-h-11 items-center text-xs font-medium whitespace-nowrap uppercase tracking-[0.12em] text-ink xl:text-[0.8125rem] xl:tracking-[0.16em]"
+          >
+            {item.label}
+            <span
+              aria-hidden
+              className="absolute inset-x-0 bottom-2 h-px origin-left scale-x-0 bg-ink transition-transform duration-500 ease-editorial group-hover:scale-x-100"
+            />
+          </Link>
+        </li>
+      ))}
+    </ul>
   )
 }

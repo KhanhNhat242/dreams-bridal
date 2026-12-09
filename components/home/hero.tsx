@@ -1,94 +1,122 @@
-import Image from 'next/image'
-import Link from 'next/link'
+﻿import Image from 'next/image'
 
-import { ArrowRight } from '@/components/icons'
 import { ButtonLink } from '@/components/ui/button-link'
 import { Container } from '@/components/ui/container'
 import { hero } from '@/content/home'
 import { delay } from '@/lib/style'
 import { keepTogether } from '@/lib/typography'
-import logoMark from '@/public/images/brand/logo-mark-dark.png'
 
 /**
- * Section 1 – Hero (FR-01) · bố cục banner:
- * ảnh nền phủ toàn khung (cặp đôi được căn về 1/3 bên trái), khung thông tin viền kép đè lên bên phải.
- * Mobile/tablet: ảnh ở phần trên (căn giữa vào cặp đôi), khung thông tin nằm dưới, chồng nhẹ lên ảnh.
- * Luôn vừa đúng 1 màn hình (100svh − header).
+ * Section 1 – Hero (FR-01) · bố cục banner 3 cột trên ảnh nền váy cưới phủ toàn khung (giữ rõ nét, không làm mờ):
+ * trái: tiêu đề lớn + dòng phụ + đoạn ngắn · giữa: ảnh tròn cô dâu chú rể, dòng chữ nghiêng vắt ngang ·
+ * phải: S1 Pre-wedding (sản phẩm chủ lực) + CTA.
+ * Mobile/tablet: ảnh nền + ảnh tròn ở trên, chữ trên nền trắng bên dưới (không đè chữ lên ảnh).
+ * Luôn vừa đúng 1 màn hình: section kéo lên nằm dưới header trong suốt (ảnh nền phủ cả vùng header), phần nội dung = 100svh − header.
  */
+/**
+ * Màu chữ 2 cột trên ảnh nền (desktop) — chỉ đổi màu chữ, KHÔNG xử lý vùng ảnh quanh chữ:
+ * ảnh nền váy cưới sáng màu trên toàn khung → cả 2 cột chữ `ink`, quầng trắng mảnh bám nét chữ
+ * cho chỗ đè lên nếp vải / bóng đổ.
+ * Quầng là text-shadow theo đường nét chữ (không thành dải/khối nền), màu lấy từ token.
+ */
+const onLight =
+  'lg:text-ink lg:[text-shadow:0_0_0.08em_var(--color-white),0_0_0.25em_var(--color-white),0_0_0.7em_var(--color-white)]'
+
 export function Hero() {
   return (
     <section
       id="trang-chu"
       aria-label="Giới thiệu Dreams Bridal"
-      className="relative isolate flex h-[calc(100svh-var(--header-h))] min-h-[36rem] flex-col overflow-hidden border-b border-line bg-paper lg:min-h-[38rem]"
+      className="relative isolate -mt-(--header-h) flex h-svh min-h-[calc(36rem+var(--header-h))] flex-col overflow-hidden border-b border-line bg-white pt-(--header-h) lg:min-h-[calc(38rem+var(--header-h))]"
     >
-      {/* ---------- Ảnh nền ----------
-          Ảnh gốc 3:1, cặp đôi ở khoảng 45–67% chiều ngang. Desktop đẩy ảnh sang phải (object-position)
-          để cặp đôi nằm bên trái, phần tường & tranh canvas bên phải làm nền cho khung chữ. */}
-      <div className="relative min-h-[12rem] flex-1 overflow-hidden lg:absolute lg:inset-0 lg:-z-10">
-        <Image
-          src={hero.photo.src}
-          alt={hero.photo.alt}
-          fill
-          preload
-          placeholder="blur"
-          sizes="100vw"
-          className="hero-settle object-cover object-[55%_50%] lg:object-[80%_50%] xl:object-[92%_50%] 2xl:object-right"
-        />
-      </div>
+      <Container className="flex flex-1 flex-col lg:grid lg:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] lg:items-center lg:gap-6 xl:gap-[clamp(2.5rem,3.5vw,5rem)]">
+        {/* ---------- Cột giữa: ảnh tròn ----------
+            Mobile: khối trên tràn lề (bù padding của Container), ảnh nền nằm trong khối này.
+            Desktop: khối `static` → ảnh nền định vị theo <section>, phủ toàn khung. */}
+        <div className="relative -mx-5 flex min-h-[15rem] flex-1 items-center justify-center py-6 [container-type:size] md:-mx-10 md:py-8 lg:static lg:col-start-2 lg:row-start-1 lg:mx-0 lg:py-0 lg:[container-type:normal]">
+          <div aria-hidden className="absolute inset-x-0 -top-(--header-h) bottom-0 -z-10 overflow-hidden lg:top-0">
+            <Image
+              src={hero.background.src}
+              alt={hero.background.alt}
+              fill
+              loading="eager"
+              placeholder="blur"
+              sizes="100vw"
+              className="hero-settle object-cover object-center"
+            />
+          </div>
 
-      <Container className="relative shrink-0 lg:flex lg:flex-1 lg:items-center lg:justify-end">
-        {/* ---------- Khung thông tin ---------- */}
-        <div className="relative -mt-6 pb-8 md:pb-12 lg:mt-0 lg:w-[56%] lg:max-w-[52rem] lg:pb-0 xl:w-[50%]">
-          <div className="hero-rise border border-white/60 bg-white/95 p-1.5 md:p-2" style={delay(120)}>
-            <div className="flex flex-col items-center border border-ink px-5 py-6 text-center md:px-10 md:py-8 lg:px-[clamp(2rem,4vw,4.5rem)] lg:py-[min(2.5rem,4.5svh)]">
-              <Image src={logoMark} alt="" className="hidden h-[min(2.75rem,5svh)] w-auto md:block" />
-
-              <p className="flex items-center gap-4 font-serif text-xl text-ink italic md:mt-3 md:text-2xl">
-                <span aria-hidden className="h-px w-10 bg-ink md:w-16" />
-                {hero.eyebrow}
-                <span aria-hidden className="h-px w-10 bg-ink md:w-16" />
-              </p>
-
-              <h1 className="mt-3 flex flex-col items-center font-serif font-normal text-ink uppercase">
-                <span className="text-[1.875rem] leading-[1.1] md:text-[2.75rem] lg:text-[min(3.5rem,6.2svh,3.3vw)]">
-                  {keepTogether(hero.titleLead)}
-                </span>
-                {/* Dải nhấn đảo màu — tương ứng dải tên thương hiệu của banner mẫu */}
-                <span className="mt-2 bg-ink px-4 py-1 text-[1.75rem] leading-[1.2] text-white md:px-6 md:text-[2.5rem] lg:text-[min(3.25rem,5.8svh,3.1vw)]">
-                  {keepTogether(hero.titleAccent)}
-                </span>
-              </h1>
-
-              <p className="mt-4 max-w-[32rem] text-base leading-relaxed text-gray-700 lg:mt-[min(1.25rem,2.2svh)]">
-                {keepTogether(hero.lead)}
-              </p>
-
-              <ul className="mt-4 hidden space-y-1 font-serif text-[1.25rem] leading-snug text-gray-700 md:block lg:mt-[min(1.25rem,2.2svh)]">
-                {hero.highlights.map(([before, strong, after]) => (
-                  <li key={strong}>
-                    {before}
-                    <strong className="font-medium text-ink">{strong}</strong>
-                    {after}
-                  </li>
-                ))}
-              </ul>
-
-              <div className="mt-5 flex flex-wrap items-center justify-center gap-x-7 gap-y-3 lg:mt-[min(1.75rem,3svh)]">
-                <ButtonLink href={hero.primaryCta.href}>{hero.primaryCta.label}</ButtonLink>
-                <Link
-                  href={hero.secondaryCta.href}
-                  className="group inline-flex min-h-11 items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] text-ink md:text-[0.8125rem]"
-                >
-                  <span className="border-b border-ink pb-1">{hero.secondaryCta.label}</span>
-                  <ArrowRight aria-hidden className="transition-transform duration-300 group-hover:translate-x-1" />
-                </Link>
-              </div>
-
-              <p className="mt-4 hidden text-xs font-medium tracking-[0.2em] text-gray-700 uppercase md:block lg:mt-[min(1.25rem,2svh)]">
-                {hero.city}
-              </p>
+          <div
+            className="hero-rise @container relative z-10 aspect-square w-[min(84cqw,86cqh)] lg:w-[min(38rem,64svh,26vw)] xl:w-[min(40rem,66svh,33vw)]"
+            style={delay(80)}
+          >
+            {/* Vòng kẻ mảnh bao ngoài ảnh tròn */}
+            <span aria-hidden className="absolute -inset-[3.5%] rounded-full border border-ink/25" />
+            <div className="relative size-full overflow-hidden rounded-full">
+              <Image
+                src={hero.photo.src}
+                alt={hero.photo.alt}
+                fill
+                preload
+                placeholder="blur"
+                sizes="(min-width: 1280px) 33vw, (min-width: 1024px) 30vw, 84vw"
+                className="object-cover"
+              />
             </div>
+            {/* Dòng chữ nghiêng nằm trọn trong ảnh tròn, trên phần váy & sàn (vùng sáng), tránh gương mặt cặp đôi */}
+            <p
+              aria-hidden
+              className="absolute bottom-[12%] left-[8%] font-serif text-[12cqw] leading-[0.95] font-medium whitespace-nowrap text-ink italic lg:text-[11cqw]"
+            >
+              <span className="block">{hero.circleCaption[0]}</span>
+              <span className="block pl-[1.3em]">{hero.circleCaption[1]}</span>
+            </p>
+          </div>
+        </div>
+
+        {/* ---------- Cột trái: tiêu đề ---------- */}
+        <div
+          className={`hero-slide pt-6 text-center md:pt-8 lg:col-start-1 lg:row-start-1 lg:text-left ${onLight}`}
+          style={delay(180)}
+        >
+          <p className="hidden text-xs font-semibold tracking-[0.2em] whitespace-nowrap uppercase lg:block">
+            <span className="inline-flex items-center gap-3">
+              <span aria-hidden className="h-px w-10 bg-ink" />
+              {hero.label}
+            </span>
+          </p>
+          <h1 className="font-serif font-normal text-ink lg:mt-[min(1.25rem,2.2svh)] lg:font-medium">
+            <span className="block text-[2.25rem] leading-[1.05] md:text-[3.25rem] lg:text-[min(4.5rem,8svh,4.4vw)] lg:leading-[1.12] xl:text-[min(4.5rem,8svh,3.6vw)]">
+              {keepTogether(hero.title)}
+            </span>
+            <span className="mt-1 block text-[1.5rem] leading-snug text-gray-700 italic md:text-[2rem] lg:mt-2 lg:text-[min(2.5rem,4.5svh,2.5vw)] lg:text-ink">
+              {keepTogether(hero.subtitle)}
+            </span>
+          </h1>
+          <p className="mx-auto mt-4 hidden max-w-[26rem] text-base leading-relaxed text-gray-700 md:block lg:mx-0 lg:mt-[min(1.5rem,2.6svh)] lg:leading-[1.85] lg:font-semibold lg:text-ink">
+            {keepTogether(hero.lead)}
+          </p>
+        </div>
+
+        {/* ---------- Cột phải: S1 Pre-wedding + CTA (mobile chỉ hiện CTA) ---------- */}
+        <div
+          className="hero-slide pt-5 pb-8 md:pt-6 md:pb-12 lg:col-start-3 lg:row-start-1 lg:py-0"
+          style={delay(300)}
+        >
+          <div className={`hidden lg:block ${onLight}`}>
+            <p className="font-serif text-[min(1.75rem,3.2svh,2vw)] leading-snug font-medium italic">
+              {keepTogether(hero.featured.kicker)}
+            </p>
+            <p className="mt-1 font-serif text-[min(4.5rem,8svh,4.1vw)] leading-[1.12] font-medium whitespace-nowrap xl:text-[min(4.5rem,8svh,3.4vw)]">
+              {keepTogether(hero.featured.name)}
+            </p>
+            <p className="mt-[min(1.5rem,2.6svh)] max-w-[24rem] text-base leading-[1.85] font-semibold">
+              {keepTogether(hero.featured.body)}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-center gap-x-7 gap-y-2 lg:mt-[min(2rem,3.5svh)] lg:justify-start">
+            <ButtonLink href={hero.primaryCta.href}>{hero.primaryCta.label}</ButtonLink>
           </div>
         </div>
       </Container>

@@ -2,7 +2,7 @@
 
 > **Nguồn gốc:** chép lại từ `dreams-bridal.pdf` (Phiếu DEV 87), sale ghi.
 > **Vai trò của file:** đây là **nguồn sự thật duy nhất** về phạm vi và nội dung của dự án. Mọi tính năng, trang, nội dung thêm vào phải đối chiếu với file này (xem quy tắc trong [`AGENTS.md`](../AGENTS.md)).
-> **Cập nhật lần cuối:** 04/12/2026
+> **Cập nhật lần cuối:** 09/12/2026
 
 ---
 
@@ -98,7 +98,7 @@ Thành phần dùng chung (bắt buộc, phục vụ các FR trên):
 
 | ID | Thành phần |
 |---|---|
-| UI-01 | Header: logo + menu (Trang chủ, Bộ sưu tập, Cẩm nang, Liên hệ); menu mobile |
+| UI-01 | Header: logo + menu (Trang chủ, Về chúng tôi, Dịch vụ, Bộ sưu tập, Cẩm nang, Liên hệ — mỗi mục cuộn tới 1 section trang chủ). Desktop: logo chính giữa, 3 mục đầu bên trái, 3 mục sau bên phải, cả 2 nhóm dồn sát về phía logo; mobile: logo trái + nút Menu. Đứng ở đầu trang (hero): nền header trong suốt, hoà vào ảnh nền hero; bắt đầu cuộn: nền trắng + kẻ đen trượt xuống (500ms, tắt khi giảm chuyển động) — tránh nội dung hero trượt dưới menu |
 | UI-02 | Footer: logo, SĐT/Zalo, Facebook, link bản đồ |
 | UI-03 | Nút liên hệ nhanh nổi (Gọi / Zalo) trên mobile |
 
@@ -176,6 +176,20 @@ Mọi thay đổi phạm vi / nội dung đã được xác nhận phải ghi v�
 | 04/12/2026 | Theo ảnh mẫu do chủ dự án cung cấp: **Hero** đổi sang bố cục banner (cặp đôi `hero-img` bên trái, khung viền kép bên phải với logo, dòng nghiêng kẹp gạch, tiêu đề in hoa + dải nhấn đảo màu, 3 dòng điểm nhấn) — bỏ phần giá/khuyến mãi của mẫu vì chưa có dữ liệu thật. **Giới thiệu** đổi sang bố cục "thương hiệu + tiêu đề in hoa | ảnh lớn bo cong" kèm khối Dịch vụ nền đen 4 icon và ô trích dẫn. **Cẩm nang** đổi sang card 2 biến thể, đọc bài trong Modal (bỏ link 404 `/cam-nang`). | Chủ dự án (dev lead) |
 | 04/12/2026 | Rà soát "AI slop" (skill ui-taste) — xem mục 15: bỏ eyebrow lặp tiêu đề, số thứ tự vô nghĩa, copy sáo ("câu chuyện", "ngày trọng đại"), lưới ô icon ở CTA, hiệu ứng xuất hiện lặp ở mọi khối chữ; viết lại tiêu đề Giới thiệu, Dịch vụ, Gallery, CTA. | Chủ dự án (dev lead) |
 | 04/12/2026 | Chốt **bộ style** (mục 14) và **thang xám mới** có đo tương phản (mục 13.1, thay bảng cũ): nền xen kẽ `#F7F7F7`, chữ phụ `#595959`. Hero đổi sang ảnh cưới sáng tràn màn hình (Hero-Centric), CTA chính "Tư vấn gói pre-wedding". Footer chuyển nền đen (khối đen cục bộ cùng CTA). | Chủ dự án (dev lead) |
+| 09/12/2026 | Theo ảnh mẫu do chủ dự án cung cấp: **Hero** đổi sang bố cục 3 cột trên ảnh nền toàn khung `hero-background` (phủ lớp trắng hai bên): trái tiêu đề lớn + dòng phụ nghiêng + đoạn ngắn; giữa ảnh tròn `hero-circle` (crop lấy cô dâu chú rể làm tâm) có dòng chữ nghiêng vắt ngang; phải S1 "Pre-wedding" + CTA — thay khối giá "12 triệu" của mẫu vì chưa có giá (mục 9). Mobile: ảnh nền + ảnh tròn ở trên, chữ dưới. **Giới thiệu** đổi tên "Về chúng tôi" (`#ve-chung-toi`), bố cục ảnh lớn + ảnh polaroid xoay nghiêng | tiêu đề + đoạn văn; giữ màu gốc của ảnh (mẫu là đen trắng); polaroid không đổ bóng; bỏ khối thương hiệu & khối Dịch vụ 4 icon. **Menu** 6 mục: Trang chủ, Về chúng tôi, Dịch vụ, Bộ sưu tập, Cẩm nang, Liên hệ. | Chủ dự án (dev lead) |
+| 09/12/2026 | Hero: bỏ lớp phủ trắng làm mờ ảnh nền — ảnh nền giữ rõ nét, 2 cột chữ đặt trong khung nền trắng viền mảnh (desktop); dòng chữ nghiêng nằm trọn trong ảnh tròn. Header desktop: logo chính giữa, 3 mục trái / 3 mục phải. "Về chúng tôi": 2 ảnh nổi bồng bềnh (ngoại lệ mục 15). | Chủ dự án (dev lead) |
+| 09/12/2026 | Hero: thay khung trắng sau 2 cột chữ bằng vùng kính mờ tan dần vào ảnh nền (ngoại lệ mục 15). Header: 2 nhóm menu dồn về phía logo trung tâm. | Chủ dự án (dev lead) |
+| 09/12/2026 | "Về chúng tôi": đổi 2 ảnh theo chủ dự án — ảnh lớn phía sau 932457562 (tháp champagne), ảnh polaroid phía trước 932457530 (tạo hình trái tim). | Chủ dự án (dev lead) |
+| 09/12/2026 | Hero: bỏ vùng kính mờ (gỡ ngoại lệ Glassmorphism ở mục 15). Chữ 2 cột desktop đậm hơn (serif 500, nội dung 500) và đặt trên dải nền trắng 90% ôm sát từng dòng; ảnh nền giữ rõ nét. Bỏ đường cong trang trí dưới "Pre-wedding" (nét mảnh bị chìm trên ảnh). | Chủ dự án (dev lead) |
+| 09/12/2026 | Hero: bỏ nền trắng của các dải ôm chữ, thay bằng xử lý chính ảnh nền phía sau từng dòng chữ (blur 8px + giảm tương phản 0.4 + tăng sáng 1.8) — không phủ màu; ảnh ngoài các dải giữ rõ nét. | Chủ dự án (dev lead) |
+| 09/12/2026 | Hero (desktop): chữ 2 cột đổi sang `white`; vùng ảnh sau từng dòng chữ chuyển sang làm mờ + tối (blur 8px, contrast 0.5, brightness 0.5) để chữ trắng ≥ 6:1 cả trên khăn trắng. Sửa lỗi vùng mờ không hiện ngoài thực tế: khối chữ dùng animation chỉ trượt (`.hero-slide`) vì animation opacity ở phần tử cha làm Chrome bỏ `backdrop-filter`. Mobile giữ chữ `ink` trên nền trắng. | Chủ dự án (dev lead) |
+| 09/12/2026 | Hero (desktop): bỏ mọi xử lý vùng ảnh quanh chữ (không blur, không dải nền) — ảnh nền nguyên vẹn; chỉ đổi màu chữ theo nền từng cột: cột trái (trên khăn trắng) chữ `ink` + quầng trắng mảnh bám nét; cột phải (trên rêu/tán lá) chữ `white` + quầng `ink` mảnh bám nét (ngoại lệ mục 15). | Chủ dự án (dev lead) |
+| 09/12/2026 | Hero: thay ảnh nền bằng ảnh váy cưới xoè trên sàn do chủ dự án cung cấp (cắt bỏ dấu ảnh AI). Ảnh sáng màu toàn khung → cột phải đổi sang chữ `ink` + quầng trắng như cột trái. Đoạn văn 2 cột đậm 600. | Chủ dự án (dev lead) |
+| 09/12/2026 | Header: trong suốt khi đang ở hero (ảnh nền hero phủ lên cả vùng header), chuyển nền trắng + kẻ đen bằng hiệu ứng trượt xuống khi cuộn qua hết hero (UI-01). | Chủ dự án (dev lead) |
+| 09/12/2026 | Khối nền đen (CTA liên hệ, footer): màu bôi đen chữ đảo thành nền `white` chữ `ink` (mặc định toàn site là nền `ink` chữ `white`, trùng màu nền). Dòng bản quyền footer căn giữa. | Chủ dự án (dev lead) |
+| 09/12/2026 | CTA liên hệ: ảnh cô dâu thêm hiệu ứng ảnh kim loại phản chiếu (nghiêng theo con trỏ, dải sáng, vệt loá) — chuyển thể ReflectiveCard của React Bits, không thêm thư viện (bỏ video/webcam/icon @hugeicons). Ngoại lệ mục 15. | Chủ dự án (dev lead) |
+| 09/12/2026 | Header: chuyển nền trắng ngay khi bắt đầu cuộn (thay vì khi qua hết hero) — nội dung hero trượt dưới header trong suốt làm chìm menu. | Chủ dự án (dev lead) |
+| 09/12/2026 | Rút gọn khoảng trắng các section sau hero (theo chủ dự án): padding dọc desktop 104–136px → 80–88px, mobile 64–80px → 56px; khoảng tiêu đề → nội dung 56px → 40px (mục 13.1, 13.2). Tiêu đề "Cẩm nang cho cặp đôi sắp cưới" căn giữa. | Chủ dự án (dev lead) |
 
 ---
 
@@ -200,7 +214,7 @@ Phong cách tạp chí cưới tối giản: nền trắng, ảnh cưới là đ
 - **Quy tắc:** trên nền `paper`, chữ phụ luôn dùng `gray-700`, không dùng `gray-500`.
 - Không có màu nhấn: CTA nổi bật bằng tương phản (nút đen đặc trên nền trắng / nút trắng trên khối đen) và kích thước.
 - Font: **Cormorant Garamond** 400–500 (tiêu đề, serif) + **Be Vietnam Pro** 400–600 (nội dung), subset `vietnamese`. Letter-spacing tiêu đề = 0. Chữ nội dung ≥ 16px, nhãn ≥ 12px.
-- Khoảng cách tiêu đề section → nội dung: 32–40px mobile / 48–64px desktop (`mb-9 lg:mb-14`).
+- Khoảng cách tiêu đề section → nội dung: 32px mobile / 40px desktop (`mb-8 lg:mb-10`) — rút gọn 09/12/2026.
 - Grid gap: 20–24px mobile / 32–40px desktop (`gap-5 md:gap-6 lg:gap-9`).
 - Chiều rộng khối văn bản: 560–620px (`max-w-[37.5rem]`).
 - Phân tách section: luân phiên `white` / `paper` + đường kẻ 1px `line`; bố cục ảnh so le, không đóng hộp dày.
@@ -211,11 +225,11 @@ Phong cách tạp chí cưới tối giản: nền trắng, ảnh cưới là đ
 | # | Section | Tiêu đề | Nội dung | Padding dọc (PC / Mobile) | Nền |
 |---|---|---|---|---|---|
 | 1 | Hero | 6–10 từ | 15–22 từ | Vừa đúng 1 màn hình (`100svh − header`) | `paper` + cặp đôi & khung viền kép |
-| 2 | Giới thiệu ngắn | 5–8 từ | 40–55 từ | 120 / 72px | `paper` |
-| 3 | 4 dịch vụ (S1 chủ lực) | 5–8 từ | 18–25 từ / dịch vụ | 136 / 80px | `paper` |
-| 4 | Trích gallery concept | 5–8 từ | 10–15 từ + tab lọc | 128 / 76px | `paper` |
-| 5 | Trích cẩm nang | 5–8 từ | 18–24 từ / bài | 120 / 72px | `paper` |
-| 6 | CTA liên hệ | 6–10 từ | 18–25 từ | 104 / 64px | `ink` |
+| 2 | Giới thiệu ngắn | 5–8 từ | 40–55 từ | 80 / 56px | `paper` |
+| 3 | 4 dịch vụ (S1 chủ lực) | 5–8 từ | 18–25 từ / dịch vụ | 88 / 56px | `paper` |
+| 4 | Trích gallery concept | 5–8 từ | 10–15 từ + tab lọc | 88 / 56px | `paper` |
+| 5 | Trích cẩm nang | 5–8 từ | 18–24 từ / bài | 80 / 56px | `paper` |
+| 6 | CTA liên hệ | 6–10 từ | 18–25 từ | 80 / 56px | `ink` |
 | 7 | Footer | Logo | 20–30 từ | 64 / 48px | `ink` |
 
 ### 13.3. Phân bổ ảnh (nguồn: `public/images/library`, xử lý bằng `scripts/prepare-images.py`)
@@ -223,8 +237,9 @@ Phong cách tạp chí cưới tối giản: nền trắng, ảnh cưới là đ
 | Vị trí | Ảnh gốc | File dùng |
 |---|---|---|
 | Logo | `main-logo.jpg` | `brand/logo-*.png` (tách nền, bản đen/trắng), `app/icon.png` |
-| Hero (ảnh nền banner) | `hero-banner.png` do chủ dự án cung cấp (3648×1152). **Ảnh có dấu nhận diện tạo bằng AI (ngôi sao Gemini) ở góc dưới phải → đã cắt bỏ mép phải.** TODO(DEV87): cần xác nhận được phép dùng ảnh AI-edit trên web | `home/hero-banner.jpg` |
-| Giới thiệu | 807938607 (ngang, phông lụa & hoa sen) | `home/intro-phong-lua.jpg` |
+| Hero – ảnh nền | `hero-background-vay-cuoi.png` do chủ dự án cung cấp (1728×576, váy cưới xoè trên sàn; thay ảnh bàn tiệc ngoài vườn `hero-background.png`). **Có dấu nhận diện ảnh AI (ngôi sao Gemini) góc dưới phải → đã cắt bỏ mép phải (x > 1575).** TODO(DEV87): cần xác nhận được phép dùng ảnh AI trên web | `home/hero-nen-vay-cuoi.jpg` |
+| Hero – ảnh tròn | `hero-circle.jpg` do chủ dự án cung cấp — crop vuông lấy cô dâu & chú rể làm tâm | `home/hero-cap-doi-tron.jpg` |
+| Về chúng tôi | 932457562 (tháp champagne, ảnh lớn 3:4) + 932457530 (tạo hình trái tim, ảnh polaroid 4:5) — giữ nguyên tông màu gốc, crop bỏ logo ở mép dưới | `home/intro-*.jpg` |
 | S1 | 932201154, 932228296, 932200699 | `home/s1-*.jpg` |
 | S2 | 825273339 — **đã crop** bỏ chữ "BEHIND THE SCENCE" và mép softbox | `home/s2-phim-truong.jpg` |
 | S3 | 592934957 (bản nét cao cùng thiết kế với 594962308, ảnh 594962308 chỉ 394px), 592832007 | `home/s3-*.jpg` |
@@ -265,7 +280,10 @@ Các mẫu đã gỡ khỏi trang chủ và **không được đưa lại** ở 
 | Copy sáo: "câu chuyện" lặp, "ngày trọng đại", "Sẵn sàng viết nên…" | Tiêu đề nói thẳng nội dung: "Một nơi lo trọn ngày cưới", "Bốn dịch vụ của Dreams Bridal", "Ảnh cưới theo từng concept", "Hẹn lịch tư vấn với Dreams Bridal" |
 | Pull quote chép lại câu ngay phía trên; chữ ký logo dưới đoạn văn; slogan lặp 4 lần | Bỏ phần lặp |
 | Lưới ô icon–nhãn–giá trị–mũi tên (CTA liên hệ) | Số hotline cỡ lớn bấm để gọi + một hàng link chữ |
-| _Ngoại lệ đã duyệt:_ khối "Dịch vụ" 4 icon và khối thương hiệu lặp logo trong section Giới thiệu | Giữ vì làm theo ảnh mẫu chủ dự án yêu cầu (04/12/2026); 4 mục là chữ, không phải 4 link trùng đích |
+| ~~_Ngoại lệ đã duyệt:_ khối "Dịch vụ" 4 icon và khối thương hiệu lặp logo trong section Giới thiệu~~ | Đã gỡ khi đổi bố cục "Về chúng tôi" (09/12/2026) |
+| _Ngoại lệ đã duyệt (09/12/2026):_ 2 ảnh section "Về chúng tôi" nổi bồng bềnh liên tục (`.float-water`) | Chủ dự án yêu cầu. Biên độ ≤ 14px, nghiêng ≤ 0.6°, nhịp 6.5–8s lệch pha; tắt hoàn toàn khi `prefers-reduced-motion`. Không áp dụng cho section khác |
+| _Ngoại lệ đã duyệt (09/12/2026):_ quầng `text-shadow` bám nét chữ ở 2 cột chữ hero (desktop) | Chỉ để chữ đọc được trên ảnh nền nhiều mảng sáng/tối; màu lấy từ token (`white` sau chữ `ink`, `ink` sau chữ `white`), bán kính ≤ 0.7em, không màu, không chuyển động. Không dùng ở section khác |
+| _Ngoại lệ đã duyệt (09/12/2026):_ ảnh cô dâu ở khối CTA liên hệ nghiêng theo con trỏ + dải sáng / vệt loá phản chiếu kiểu kim loại (`ReflectivePhoto`, chuyển thể từ React Bits ReflectiveCard) | Chủ dự án yêu cầu. Chỉ cộng ánh sáng trắng (WebGL, hoà `screen`), không màu, không bóng đổ, không con trỏ bấm; nghiêng ≤ 10°; tắt nghiêng khi `prefers-reduced-motion`; không WebGL2 → ảnh tĩnh. Không áp dụng cho section khác |
 | Card nền xám bo tròn + hover phóng to ở khối **không bấm được** | Ảnh + khối chữ kẻ mảnh, không hover |
 | Cùng một hiệu ứng xuất hiện ở mọi khối chữ (fade-up, "kéo màn", stagger) + "Cuộn để khám phá" | Một ngữ pháp chuyển động: hero hiện 1 lần khi tải; ảnh hiện dần + parallax nhẹ; chữ đứng yên |
 | 4 link footer cùng trỏ về một anchor | Danh sách dịch vụ là chữ thường |

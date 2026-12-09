@@ -23,8 +23,8 @@ export function Services() {
 
   return (
     <section id="dich-vu" aria-labelledby="dich-vu-title" className="border-t border-line bg-white">
-      <Container className="py-20 md:py-28 lg:py-34">
-        <SectionHeading id="dich-vu-title" title={services.title} className="mb-9 lg:mb-14" />
+      <Container className="py-14 md:py-18 lg:py-22">
+        <SectionHeading id="dich-vu-title" title={services.title} className="mb-8 lg:mb-10" />
 
         <div className="grid gap-x-6 gap-y-14 md:grid-cols-2 lg:grid-cols-4 lg:gap-x-9 lg:gap-y-12">
           {/* ---------- S1 – chủ lực (2×2) ---------- */}

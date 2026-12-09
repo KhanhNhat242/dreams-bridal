@@ -4,8 +4,10 @@
  */
 import type { StaticImageData } from 'next/image'
 
-import heroBanner from '@/public/images/home/hero-banner.jpg'
-import introPhoto from '@/public/images/home/intro-phong-lua.jpg'
+import heroBackground from '@/public/images/home/hero-nen-vay-cuoi.jpg'
+import heroCouple from '@/public/images/home/hero-cap-doi-tron.jpg'
+import introCouple from '@/public/images/home/intro-thap-champagne.jpg'
+import introBride from '@/public/images/home/intro-trai-tim.jpg'
 import s1Red1 from '@/public/images/home/s1-tiec-toi-rem-do-1.jpg'
 import s1Red2 from '@/public/images/home/s1-tiec-toi-rem-do-2.jpg'
 import s1AoDai from '@/public/images/home/s1-ao-dai-hoa-sen.jpg'
@@ -37,40 +39,47 @@ import ad4 from '@/public/images/gallery/ao-dai-truyen-thong/anh-04.jpg'
 
 export type Photo = { src: StaticImageData; alt: string }
 
-/* ---------- 1. Hero (bố cục banner: ảnh nền toàn khung, cặp đôi bên trái, khung thông tin đè lên bên phải) ---------- */
+/* ---------- 1. Hero (bố cục banner 3 cột: tiêu đề | ảnh tròn cặp đôi | S1 pre-wedding, trên ảnh nền toàn khung) ---------- */
 export const hero = {
-  eyebrow: 'Studio ảnh cưới',
-  titleLead: 'Lưu giữ khoảnh khắc',
-  titleAccent: 'Chu toàn ngày cưới',
-  lead: 'Dreams Bridal đồng hành cùng cặp đôi từ buổi chụp pre-wedding, chọn váy cưới đến lớp makeup trong ngày trọng đại.',
-  // Mỗi dòng: [chữ thường, chữ nhấn, chữ thường] — giống các dòng điểm nhấn của banner mẫu
-  highlights: [
-    ['Gói chụp ảnh cưới ', 'pre-wedding', ''],
-    ['', 'Phim trường', ' độc quyền'],
-    ['Cho thuê ', 'váy cưới luxury', ' & makeup cô dâu'],
-  ] as [string, string, string][],
-  city: 'TP. Hồ Chí Minh',
+  label: 'TP. Hồ Chí Minh',
+  // Cột trái: tiêu đề lớn + dòng phụ nhỏ hơn (tương ứng "mình cưới thôi / let's get married" của banner mẫu)
+  title: 'Lưu giữ khoảnh khắc',
+  subtitle: 'chu toàn ngày cưới',
+  lead: 'Dreams Bridal đồng hành cùng cặp đôi từ buổi chụp pre-wedding, chọn váy cưới đến lớp makeup cô dâu.',
+  // Dòng chữ nghiêng vắt ngang ảnh tròn (2 dòng so le)
+  circleCaption: ['về chung', 'một nhà'],
+  // Cột phải: S1 – sản phẩm chủ lực (thay cho khối giá/ưu đãi của banner mẫu — chưa có dữ liệu giá, mục 9)
+  featured: {
+    kicker: 'Gói chủ lực',
+    name: 'Pre-wedding',
+    body: 'Chụp ảnh cưới tại phim trường độc quyền, đi cùng váy cưới luxury và makeup cô dâu của studio.',
+  },
   primaryCta: { label: 'Tư vấn gói pre-wedding', href: '#lien-he' },
-  secondaryCta: { label: 'Xem bộ sưu tập', href: '#bo-suu-tap' },
-  // Ảnh nền toàn khung: cặp đôi đứng giữa studio tường xi măng
-  photo: { src: heroBanner, alt: 'Cô dâu váy ren đuôi cá và chú rể vest đen nắm tay nhau trong studio tường xi măng' },
+  // Ảnh nền: váy cưới xoè trên sàn. Ảnh do chủ dự án cung cấp, có dấu ảnh AI (đã cắt bỏ).
+  // TODO(DEV87): cần xác nhận – được phép dùng ảnh tạo/chỉnh bằng AI trên web
+  background: { src: heroBackground, alt: '' },
+  // Ảnh tròn: crop vuông lấy cô dâu & chú rể làm tâm (scripts/prepare-images.py)
+  photo: {
+    src: heroCouple,
+    alt: 'Cô dâu váy cưới ren trắng cầm bó hoa, đứng cạnh chú rể vest đen nơ đen bên khung cửa kính nhìn ra vườn',
+  },
 }
 
-/* ---------- 2. Giới thiệu (bố cục: thương hiệu + tiêu đề | ảnh lớn bo cong; khối dịch vụ & trích dẫn phía dưới) ---------- */
+/* ---------- 2. Về chúng tôi (bố cục: ảnh lớn + ảnh polaroid xoay nghiêng | tiêu đề + đoạn văn) ---------- */
 export const intro = {
-  brandLine: 'Studio ảnh cưới',
   title: 'Một nơi lo trọn ngày cưới.',
   body: 'Tại Dreams Bridal, từ ý tưởng concept, trang phục đến ánh sáng, mỗi chi tiết đều được chăm chút tỉ mỉ để giữ lại cảm xúc chân thật và trọn vẹn nhất của hai bạn.',
-  // Câu của chính studio (không gắn tên khách hàng) — không lặp lại trong đoạn văn phía trên
+  // Câu của chính studio (không gắn tên khách hàng), hiển thị chữ nghiêng dưới đoạn văn
   quote: 'Ảnh cưới đẹp nhất là khi cặp đôi được là chính mình.',
-  servicesTitle: 'Dịch vụ',
-  services: [
-    { icon: 'camera', label: 'Chụp ảnh pre-wedding' },
-    { icon: 'arch', label: 'Phim trường độc quyền' },
-    { icon: 'dress', label: 'Váy cưới luxury' },
-    { icon: 'brush', label: 'Makeup cô dâu' },
-  ] as { icon: 'camera' | 'arch' | 'dress' | 'brush'; label: string }[],
-  photo: { src: introPhoto, alt: 'Cặp đôi áo cưới trắng bên phông lụa và những đoá sen hồng' },
+  // Giữ nguyên tông màu gốc của ảnh (không chuyển đen trắng như ảnh mẫu)
+  photo: {
+    src: introCouple,
+    alt: 'Cô dâu váy ren trễ vai và chú rể vest trắng nâng ly bên tháp ly champagne, phía sau là những dải rèm nhung đỏ',
+  },
+  polaroid: {
+    src: introBride,
+    alt: 'Cô dâu áp má vào chú rể vest trắng, chú rể đưa tay tạo hình trái tim trước dải rèm đỏ và dây đèn',
+  },
 }
 
 /* ---------- 3. Dịch vụ (giữ đúng thứ tự S1 → S4) ---------- */

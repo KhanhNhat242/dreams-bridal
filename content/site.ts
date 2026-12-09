@@ -18,6 +18,8 @@ export const site = {
 /** Trang chủ là landing page: menu cuộn tới từng section. */
 export const navItems = [
   { label: 'Trang chủ', href: '#trang-chu' },
+  { label: 'Về chúng tôi', href: '#ve-chung-toi' },
+  { label: 'Dịch vụ', href: '#dich-vu' },
   { label: 'Bộ sưu tập', href: '#bo-suu-tap' },
   { label: 'Cẩm nang', href: '#cam-nang' },
   { label: 'Liên hệ', href: '#lien-he' },

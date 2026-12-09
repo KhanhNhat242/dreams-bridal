@@ -1,104 +1,80 @@
 import Image from 'next/image'
-import type { ComponentType, SVGProps } from 'react'
+import type { CSSProperties } from 'react'
 
-import { ArchIcon, BrushIcon, CameraIcon, DressIcon } from '@/components/icons'
 import { Container } from '@/components/ui/container'
 import { Parallax } from '@/components/ui/parallax'
+import { SectionHeading } from '@/components/ui/section-heading'
 import { intro } from '@/content/home'
 import { keepTogether } from '@/lib/typography'
-import logoMark from '@/public/images/brand/logo-mark-dark.png'
 
-const icons: Record<(typeof intro.services)[number]['icon'], ComponentType<SVGProps<SVGSVGElement>>> = {
-  camera: CameraIcon,
-  arch: ArchIcon,
-  dress: DressIcon,
-  brush: BrushIcon,
-}
+/** Nhịp & pha của hiệu ứng nổi bồng bềnh (.float-water trong globals.css). Delay âm = bắt đầu giữa chu kỳ. */
+const floatStyle = (durationMs: number, delayMs: number) =>
+  ({ '--float-dur': `${durationMs}ms`, '--d': `${delayMs}ms` }) as CSSProperties
 
 /**
- * Section 2 – Giới thiệu.
- * Desktop: khối thương hiệu + tiêu đề (5 cột) | ảnh lớn bo cong góc trên trái, tràn mép phải (7 cột).
- * Hàng dưới chồng lên ảnh: khối "Dịch vụ" nền đen (4 mục, ngăn bằng kẻ dọc) và ô trích dẫn nền trắng.
+ * Section 2 – Về chúng tôi (bố cục theo ảnh mẫu của chủ dự án):
+ * trái: ảnh lớn 3:4 + ảnh khung polaroid xoay nghiêng chồng lên mép trái (giữ nguyên tông màu gốc) ·
+ * phải: tiêu đề + đoạn văn. Mobile: cụm ảnh ở trên, chữ bên dưới.
+ * Polaroid không đổ bóng (AGENTS.md 4.12): tách khỏi nền bằng viền trắng dày + kẻ mảnh `line`.
+ * 2 ảnh nổi bồng bềnh liên tục, lệch nhịp (ngoại lệ đã duyệt, REQUIREMENTS mục 15); tắt khi giảm chuyển động.
  */
 export function Intro() {
   return (
-    <section aria-labelledby="gioi-thieu-title" className="overflow-hidden bg-paper">
-      <Container className="pt-18 md:pt-24 lg:pt-28">
-        <div className="grid gap-y-10 lg:grid-cols-12 lg:gap-x-9 lg:gap-y-0">
-          {/* ---------- Thương hiệu + tiêu đề ---------- */}
-          <div className="lg:col-span-5 lg:row-start-1 lg:pb-14 xl:pb-16">
-            <div className="flex flex-col items-start">
-              <Image src={logoMark} alt="" className="h-12 w-auto lg:h-14" />
-              <p className="mt-4 font-serif text-[2.25rem] leading-none tracking-[0.08em] whitespace-nowrap text-ink lg:text-[2.5rem] xl:text-[2.75rem]">
-                DREAMS BRIDAL
-              </p>
-              <p className="mt-3 flex items-center gap-3 text-xs font-medium uppercase tracking-[0.24em] text-gray-700">
-                <span aria-hidden className="h-px w-6 bg-gray-700" />
-                {intro.brandLine}
-                <span aria-hidden className="h-px w-6 bg-gray-700" />
-              </p>
+    <section id="ve-chung-toi" aria-labelledby="ve-chung-toi-title" className="overflow-hidden bg-paper">
+      <Container className="py-14 md:py-16 lg:py-20">
+        <div className="grid items-center gap-y-12 md:gap-y-14 lg:grid-cols-12 lg:gap-x-9">
+          {/* ---------- Cụm ảnh ---------- */}
+          <div className="relative mx-auto w-full max-w-[36rem] lg:col-span-7 lg:max-w-none lg:pr-[4%]">
+            {/* 3 lớp: hiện dần (data-reveal) › nổi bồng bềnh (float-water) › khung ảnh + parallax */}
+            <div data-reveal="up" className="ml-auto w-[70%]">
+              <div className="float-water" style={floatStyle(8000, 0)}>
+                <figure className="relative aspect-[3/4] overflow-hidden rounded-photo bg-line">
+                  <Parallax speed={0.05}>
+                    <Image
+                      src={intro.photo.src}
+                      alt={intro.photo.alt}
+                      fill
+                      placeholder="blur"
+                      sizes="(min-width: 1024px) 38vw, 70vw"
+                      className="object-cover"
+                    />
+                  </Parallax>
+                </figure>
+              </div>
             </div>
 
-            <h2
-              id="gioi-thieu-title"
-              className="mt-10 font-serif text-[2.5rem] leading-[1.08] font-normal text-ink uppercase md:text-[3.25rem] lg:mt-14 lg:text-[3.5rem] xl:text-[4rem]"
-            >
-              {keepTogether(intro.title)}
-            </h2>
-            <span aria-hidden className="mt-6 block h-px w-12 bg-ink" />
-            <p className="mt-6 max-w-[30rem] text-base leading-relaxed text-gray-700 md:text-[1.0625rem]">
+            {/* Mỗi transform một lớp: định vị › hiện dần › nổi bồng bềnh (nhịp khác ảnh lớn, lệch pha) › xoay nghiêng */}
+            <div className="absolute top-1/2 left-0 w-[44%] -translate-y-1/2">
+              <div data-reveal="up">
+                <div className="float-water" style={floatStyle(6500, -2600)}>
+                  <figure className="-rotate-[5deg] border border-line bg-white p-[4%] pb-[16%]">
+                    <div className="relative aspect-[4/5] overflow-hidden">
+                      <Image
+                        src={intro.polaroid.src}
+                        alt={intro.polaroid.alt}
+                        fill
+                        placeholder="blur"
+                        sizes="(min-width: 1024px) 22vw, 40vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  </figure>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* ---------- Chữ ---------- */}
+          <div className="lg:col-span-5">
+            <SectionHeading id="ve-chung-toi-title" title={intro.title} />
+            <span aria-hidden className="mt-6 block h-px w-12 bg-ink md:mt-8" />
+            <p className="mt-6 max-w-[37.5rem] text-base leading-relaxed text-gray-700 md:mt-8 md:text-[1.0625rem]">
               {keepTogether(intro.body)}
             </p>
+            <p className="mt-5 max-w-[37.5rem] font-serif text-[1.375rem] leading-snug text-ink italic md:text-[1.5rem]">
+              {keepTogether(intro.quote)}
+            </p>
           </div>
-
-          {/* ---------- Ảnh lớn bo cong ---------- */}
-          <figure
-            data-reveal="up"
-            className="relative aspect-[4/3] overflow-hidden rounded-tl-[6rem] bg-line md:rounded-tl-[10rem] lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1 lg:-mr-16 lg:aspect-auto lg:min-h-[36rem] lg:rounded-tl-[clamp(10rem,16vw,18rem)] xl:-mr-20"
-          >
-            <Parallax speed={0.05}>
-              <Image
-                src={intro.photo.src}
-                alt={intro.photo.alt}
-                fill
-                placeholder="blur"
-                sizes="(min-width: 1024px) 60vw, 100vw"
-                className="object-cover object-[38%_40%]"
-              />
-            </Parallax>
-          </figure>
-
-          {/* ---------- Khối dịch vụ (nền đen) ---------- */}
-          <div className="relative z-10 rounded-tr-[3rem] bg-ink px-6 py-8 text-white md:px-10 md:py-10 lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:-ml-16 lg:self-end lg:rounded-tr-[5rem] lg:py-11 lg:pr-12 lg:pl-16 xl:-ml-20 xl:pl-20">
-            <p className="text-xs font-medium uppercase tracking-[0.24em] text-white">{intro.servicesTitle}</p>
-            <span aria-hidden className="mt-3 block h-px w-10 bg-on-ink-muted" />
-            <ul className="mt-7 grid grid-cols-2 gap-y-7 md:grid-cols-4 md:gap-y-0 md:divide-x md:divide-white/20">
-              {intro.services.map((s, i) => {
-                const Icon = icons[s.icon]
-                return (
-                  <li
-                    key={s.label}
-                    className={`flex flex-col items-center gap-3 px-3 text-center ${i % 2 === 1 ? 'max-md:border-l max-md:border-white/20' : ''}`}
-                  >
-                    <Icon aria-hidden className="text-[2rem] text-white" />
-                    <span className="text-xs leading-snug font-medium uppercase tracking-[0.14em] text-on-ink-muted">
-                      {keepTogether(s.label)}
-                    </span>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-
-          {/* ---------- Trích dẫn (nền trắng) ---------- */}
-          <figure className="relative z-10 flex flex-col items-center justify-center rounded-tl-[3rem] bg-white px-8 py-9 text-center lg:col-span-4 lg:col-start-9 lg:row-start-2 lg:-mr-16 lg:self-end lg:rounded-tl-[5rem] lg:py-11 xl:-mr-20">
-            <span aria-hidden className="font-serif text-6xl leading-[0.5] text-ink">
-              “
-            </span>
-            <blockquote className="mt-4 max-w-[18rem] font-serif text-[1.375rem] leading-snug text-ink italic">
-              <p>{keepTogether(intro.quote)}</p>
-            </blockquote>
-          </figure>
         </div>
       </Container>
     </section>

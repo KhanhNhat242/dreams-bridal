@@ -10,7 +10,7 @@ import { GalleryGrid } from './gallery-grid'
 export function GalleryPreview() {
   return (
     <section id="bo-suu-tap" aria-labelledby="bo-suu-tap-title" className="border-t border-line bg-paper">
-      <Container className="py-19 md:py-24 lg:py-32">
+      <Container className="py-14 md:py-18 lg:py-22">
         <SectionHeading
           id="bo-suu-tap-title"
           title={gallery.title}

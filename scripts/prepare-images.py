@@ -58,12 +58,19 @@ def logo() -> None:
 logo()
 
 # ---------- Trang chủ ----------
-# Hero (bố cục banner): ảnh nền toàn khung do khách cung cấp (public/images/hero-banner.png, 3648×1152).
-# Cắt bỏ mép phải (x > 3470) chứa dấu nhận diện ảnh AI (ngôi sao Gemini ở góc dưới phải).
-_banner = Image.open(ROOT / "hero-banner.png").convert("RGB")
-save_jpg(_banner.crop((0, 0, 3470, _banner.height)), "home/hero-banner.jpg", max_side=2880)
-# Khối giới thiệu: ảnh ngang phông lụa trắng & hoa sen
-photo("807938607", "home/intro-phong-lua.jpg", max_side=2400)
+# Hero (bố cục 3 cột: chữ | ảnh tròn | chữ) — ảnh do chủ dự án cung cấp.
+# Ảnh nền: váy cưới xoè trên sàn (public/images/hero-background-vay-cuoi.png, 1728×576). Cắt bỏ mép phải (x > 1575)
+# chứa dấu nhận diện ảnh AI (ngôi sao Gemini, góc dưới phải).
+_bg = Image.open(ROOT / "hero-background-vay-cuoi.png").convert("RGB")
+save_jpg(_bg.crop((0, 0, 1575, _bg.height)), "home/hero-nen-vay-cuoi.jpg", max_side=1728)
+# Ảnh tròn: crop vuông lấy cô dâu & chú rể làm tâm (gương mặt ở 1/3 trên, giữ trọn váy và giày).
+_circle = ImageOps.exif_transpose(Image.open(ROOT / "hero-circle.jpg"))
+save_jpg(_circle.crop((154, 478, 1314, 1638)), "home/hero-cap-doi-tron.jpg", max_side=1160)
+# Khối giới thiệu (bố cục ảnh lớn + ảnh khung polaroid xoay nghiêng), giữ nguyên tông màu gốc.
+# Cả 2 ảnh có logo DREAMS BRIDAL ở mép dưới (y > ~1900) → crop bỏ để không lặp logo.
+# Ảnh lớn 3:4 – cặp đôi nâng ly bên tháp champagne, rèm đỏ; ảnh polaroid 4:5 – cô dâu ôm chú rể tạo hình trái tim.
+photo("932457562", "home/intro-thap-champagne.jpg", (0, 40, 1365, 1860))
+photo("932457530", "home/intro-trai-tim.jpg", (0, 150, 1365, 1856), max_side=1200)
 photo("932201154", "home/s1-tiec-toi-rem-do-1.jpg")
 photo("932228296", "home/s1-tiec-toi-rem-do-2.jpg")
 photo("932200699", "home/s1-ao-dai-hoa-sen.jpg")

@@ -14,7 +14,7 @@ type Props = {
  * Tiêu đề section — serif cỡ lớn, nét 400, letter-spacing = 0.
  * Không eyebrow nhắc lại tiêu đề, không hiệu ứng xuất hiện riêng: chữ đứng yên,
  * chuyển động chỉ dành cho ảnh (một "ngữ pháp" chuyển động cho cả trang).
- * Khoảng cách tới nội dung do section đặt (mb-9 lg:mb-14).
+ * Khoảng cách tới nội dung do section đặt (mb-8 lg:mb-10).
  */
 export function SectionHeading({ id, title, description, align = 'left', tone = 'dark', className = '' }: Props) {
   const center = align === 'center'

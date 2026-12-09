@@ -25,7 +25,7 @@ export function SiteFooter() {
   ]
 
   return (
-    <footer className="bg-ink text-white">
+    <footer className="bg-ink text-white selection:bg-white selection:text-ink">
       <Container className="border-t border-white/15 pt-12 pb-8 md:pt-14 lg:pt-16">
         <div className="grid grid-cols-2 gap-x-6 gap-y-10 lg:grid-cols-12 lg:gap-9">
           <div className="col-span-2 lg:col-span-4">
@@ -78,7 +78,7 @@ export function SiteFooter() {
 
         {/* Statement thương hiệu tràn chiều ngang */}
         <div className="mt-14 border-t border-white/15 pt-10 lg:mt-20 lg:pt-14">
-          <svg aria-hidden viewBox="0 0 1000 118" className="block h-auto w-full text-white" focusable="false">
+          <svg aria-hidden viewBox="0 0 1000 118" className="block h-auto w-full text-white select-none" focusable="false">
             <text
               x="0"
               y="104"
@@ -92,7 +92,7 @@ export function SiteFooter() {
           </svg>
         </div>
 
-        <p className="mt-8 text-sm text-on-ink-muted lg:mt-10">{footer.copyright}</p>
+        <p className="mt-8 text-center text-sm text-on-ink-muted lg:mt-10">{footer.copyright}</p>
       </Container>
     </footer>
   )
