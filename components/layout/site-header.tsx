@@ -8,6 +8,7 @@ import { useEffect, useState } from 'react'
 import { CloseIcon, MenuIcon, PhoneIcon } from '@/components/icons'
 import { Container } from '@/components/ui/container'
 import { navItems, site } from '@/content/site'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 import logoMark from '@/public/images/brand/logo-mark-dark.png'
 import logoName from '@/public/images/brand/logo-name-dark.png'
 
@@ -24,6 +25,9 @@ export function SiteHeader() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
+
+  // Menu mobile mở → khoá cuộn trang phía sau
+  useScrollLock(open)
 
   return (
     <header className="sticky top-0 z-40 h-(--header-h)">
@@ -69,10 +73,19 @@ export function SiteHeader() {
         size="100vw"
         closable={false}
         title={null}
-        styles={{ body: { padding: 0 }, mask: { backgroundColor: 'rgba(17, 17, 17, 0.6)' } }}
+        styles={{
+          body: { padding: 0, overflow: 'hidden', overscrollBehavior: 'contain' },
+          mask: { backgroundColor: 'rgba(17, 17, 17, 0.6)' },
+        }}
       >
-        <nav id="menu-di-dong" aria-label="Menu di động" className="flex h-full flex-col px-5 pb-8 md:px-10">
-          <div className="flex h-16 items-center justify-between border-b border-ink">
+        {/* Cao đúng phần màn hình đang thấy (dvh, theo thanh địa chỉ co giãn); các mục tự co theo chiều cao
+            để 6 mục + nút Gọi luôn vừa 1 màn (cả 360×640) → không cuộn bên trong menu */}
+        <nav
+          id="menu-di-dong"
+          aria-label="Menu di động"
+          className="flex h-dvh flex-col overscroll-contain px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] md:px-10"
+        >
+          <div className="flex h-16 shrink-0 items-center justify-between border-b border-ink">
             <Image src={logoName} alt="Dreams Bridal" className="h-[0.9rem] w-auto" />
             <button
               type="button"
@@ -84,13 +97,13 @@ export function SiteHeader() {
             </button>
           </div>
           {/* Danh sách kẻ mảnh; chạm vào hàng nào thì hàng đó đảo đen ngay lập tức */}
-          <ul className="divide-y divide-line">
+          <ul className="flex flex-1 flex-col justify-center divide-y divide-line">
             {navItems.map((item, i) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="-mx-5 flex items-baseline gap-4 px-5 py-6 font-serif text-[2.25rem] leading-none text-ink hover:bg-ink hover:text-white active:bg-ink active:text-white md:-mx-10 md:px-10"
+                  className="-mx-5 flex min-h-11 items-baseline gap-4 px-5 py-[min(1.5rem,2.4dvh)] font-serif text-[min(2.25rem,5.6dvh)] leading-none text-ink hover:bg-ink hover:text-white active:bg-ink active:text-white md:-mx-10 md:px-10"
                 >
                   <span className="font-sans text-xs tracking-[0.2em]">0{i + 1}</span>
                   {item.label}
@@ -100,7 +113,7 @@ export function SiteHeader() {
           </ul>
           <a
             href={site.links.tel}
-            className="mt-auto flex min-h-12 items-center justify-center gap-3 border border-ink bg-ink text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-white active:bg-white active:text-ink"
+            className="mt-4 flex min-h-12 shrink-0 items-center justify-center gap-3 border border-ink bg-ink text-[0.8125rem] font-medium uppercase tracking-[0.16em] text-white active:bg-white active:text-ink"
           >
             <PhoneIcon aria-hidden className="text-base" />
             Gọi {site.phoneDisplay}

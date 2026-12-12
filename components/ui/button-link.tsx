@@ -35,8 +35,26 @@ type Props = {
   onClick?: () => void
 }
 
+const buttonClass = (variant: Variant, size: keyof typeof sizes, className: string) =>
+  `group inline-flex min-h-12 items-center justify-center gap-3 whitespace-nowrap border font-medium uppercase transition-colors duration-300 active:transition-none ${sizes[size]} ${variants[variant]} ${className}`
+
+/** Cùng kiểu với ButtonLink nhưng là <button> — cho hành động tại chỗ (mở cửa sổ xem ảnh...), không điều hướng. */
+export function Button({
+  children,
+  variant = 'solid',
+  size = 'default',
+  className = '',
+  onClick,
+}: Pick<Props, 'children' | 'variant' | 'size' | 'className'> & { onClick: () => void }) {
+  return (
+    <button type="button" className={buttonClass(variant, size, className)} onClick={onClick}>
+      <span>{keepTogether(children)}</span>
+    </button>
+  )
+}
+
 export function ButtonLink({ href, children, variant = 'solid', size = 'default', icon, className = '', external, onClick }: Props) {
-  const cls = `group inline-flex min-h-12 items-center justify-center gap-3 whitespace-nowrap border font-medium uppercase transition-colors duration-300 active:transition-none ${sizes[size]} ${variants[variant]} ${className}`
+  const cls = buttonClass(variant, size, className)
   const content = (
     <>
       <span>{keepTogether(children)}</span>

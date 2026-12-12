@@ -21,7 +21,7 @@ const floatStyle = (durationMs: number, delayMs: number) =>
 export function Intro() {
   return (
     <section id="ve-chung-toi" aria-labelledby="ve-chung-toi-title" className="overflow-hidden bg-paper">
-      <Container className="py-14 md:py-16 lg:py-20">
+      <Container className="py-12 md:py-14 lg:py-16">
         <div className="grid items-center gap-y-12 md:gap-y-14 lg:grid-cols-12 lg:gap-x-9">
           {/* ---------- Cụm ảnh ---------- */}
           <div className="relative mx-auto w-full max-w-[36rem] lg:col-span-7 lg:max-w-none lg:pr-[4%]">

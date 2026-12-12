@@ -14,6 +14,10 @@ export function Providers({ children }: { children: ReactNode }) {
           colorPrimary: '#111111',
           colorText: '#111111',
           colorTextSecondary: '#595959',
+          // Link antd mặc định xanh dương → đen (AGENTS 4.1)
+          colorLink: '#111111',
+          colorLinkHover: '#595959',
+          colorLinkActive: '#111111',
           colorBorder: '#949494',
           colorBgLayout: '#f7f7f7',
           borderRadius: 2,

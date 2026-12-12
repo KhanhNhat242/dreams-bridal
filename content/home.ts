@@ -99,6 +99,8 @@ export const services = {
       { src: s1AoDai, alt: 'Cặp đôi áo dài truyền thống ngồi bên bình hoa sen' },
     ] satisfies Photo[],
   },
+  // CTA khi S2–S4 đang hiển thị trong chồng thẻ (mỗi lúc chỉ có 1 CTA trong DOM)
+  itemCta: { label: 'Nhận tư vấn dịch vụ', href: '#lien-he' },
   items: [
     {
       id: 'S2',
@@ -189,6 +191,8 @@ export type BlogPost = {
   title: string
   excerpt: string
   photo: Photo
+  /** Tiêu điểm ảnh bìa trong khung 16:9 của cửa sổ đọc bài (object-position) — mặc định giữ gương mặt ở 35% */
+  coverPosition?: string
   body: BlogBlock[]
 }
 
@@ -259,6 +263,8 @@ const posts: BlogPost[] = [
     excerpt:
       'Studio tối giản giúp cảm xúc của cặp đôi trở thành trung tâm. Cùng tham khảo cách phối nền, ánh sáng và hoa tươi.',
     photo: { src: blogMinimal, alt: 'Cặp đôi trong studio trắng tối giản với hoa cỏ' },
+    // Ảnh dọc, gương mặt cặp đôi ở ~17–21% chiều cao → canh khung cao hơn để không cắt mặt
+    coverPosition: '50% 17%',
     body: [
       {
         heading: 'Vì sao chọn studio tối giản',

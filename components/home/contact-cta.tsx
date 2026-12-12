@@ -23,7 +23,7 @@ export function ContactCta() {
 
   return (
     <section id="lien-he" aria-labelledby="lien-he-title" className="relative overflow-hidden bg-ink text-white selection:bg-white selection:text-ink">
-      <Container className="relative grid items-center gap-12 py-14 md:py-16 lg:grid-cols-12 lg:gap-9 lg:py-20">
+      <Container className="relative grid items-center gap-12 py-12 md:py-14 lg:grid-cols-12 lg:gap-9 lg:py-16">
         <div className="lg:col-span-7">
           <SectionHeading
             id="lien-he-title"

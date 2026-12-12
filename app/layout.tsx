@@ -48,7 +48,8 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
     <html lang="vi" className={`${cormorant.variable} ${beVietnam.variable} antialiased`}>
       <body className="flex min-h-svh flex-col">
         <Suspense fallback={null}>
-          <AntdRegistry>
+          {/* layer: CSS antd nằm trong @layer antd (thứ tự khai báo ở globals.css) → class Tailwind không bị đè */}
+          <AntdRegistry layer>
             <Providers>
               <a href="#noi-dung" className="skip-link">
                 Bỏ qua tới nội dung chính

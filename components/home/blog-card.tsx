@@ -8,6 +8,7 @@ import { ArrowRight } from '@/components/icons'
 import { ButtonLink } from '@/components/ui/button-link'
 import { blog, type BlogPost } from '@/content/home'
 import { keepTogether } from '@/lib/typography'
+import { useScrollLock } from '@/lib/use-scroll-lock'
 
 type Props = { post: BlogPost; variant?: 'featured' | 'compact' }
 
@@ -19,6 +20,8 @@ type Props = { post: BlogPost; variant?: 'featured' | 'compact' }
  */
 export function BlogCard({ post, variant = 'compact' }: Props) {
   const [open, setOpen] = useState(false)
+  // Đang đọc bài trong Modal → khoá cuộn trang phía sau (cần cho mobile)
+  useScrollLock(open)
   const titleId = useId()
   const featured = variant === 'featured'
 
@@ -106,7 +109,8 @@ export function BlogCard({ post, variant = 'compact' }: Props) {
             alt={post.photo.alt}
             fill
             sizes="760px"
-            className="object-cover object-[50%_35%]"
+            className="object-cover"
+            style={{ objectPosition: post.coverPosition ?? '50% 35%' }}
           />
         </div>
 

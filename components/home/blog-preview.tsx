@@ -15,7 +15,7 @@ export function BlogPreview() {
 
   return (
     <section id="cam-nang" aria-labelledby="cam-nang-title" className="border-t border-line bg-white">
-      <Container className="py-14 md:py-18 lg:py-20">
+      <Container className="py-12 md:py-14 lg:py-16">
         <SectionHeading id="cam-nang-title" title={blog.title} align="center" className="mb-8 lg:mb-10" />
 
         <div className="grid gap-10 border-t border-ink pt-8 md:pt-10 lg:grid-cols-12 lg:gap-9 lg:pt-12">

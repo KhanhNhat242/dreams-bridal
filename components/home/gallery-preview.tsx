@@ -1,8 +1,6 @@
-import { ButtonLink } from '@/components/ui/button-link'
 import { Container } from '@/components/ui/container'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { concepts, gallery } from '@/content/home'
-import { routes } from '@/content/site'
 
 import { GalleryGrid } from './gallery-grid'
 
@@ -10,7 +8,7 @@ import { GalleryGrid } from './gallery-grid'
 export function GalleryPreview() {
   return (
     <section id="bo-suu-tap" aria-labelledby="bo-suu-tap-title" className="border-t border-line bg-paper">
-      <Container className="py-14 md:py-18 lg:py-22">
+      <Container className="py-12 md:py-14 lg:py-16">
         <SectionHeading
           id="bo-suu-tap-title"
           title={gallery.title}
@@ -25,13 +23,8 @@ export function GalleryPreview() {
           concepts={concepts}
           featured={gallery.featured}
           photos={gallery.photos}
+          viewAllLabel={gallery.viewAll}
         />
-
-        <div className="mt-6 flex justify-center md:mt-8 lg:mt-6">
-          <ButtonLink href={routes.gallery} variant="outline">
-            {gallery.viewAll}
-          </ButtonLink>
-        </div>
       </Container>
     </section>
   )

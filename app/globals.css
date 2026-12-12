@@ -288,3 +288,53 @@
     animation: none;
   }
 }
+
+/* =========================================================
+   BounceCards — xấp ảnh xoè ở tab concept của gallery (ngoại lệ mục 15)
+   Không đổ bóng; viền trắng tách các ảnh chồng nhau.
+   ========================================================= */
+@layer components {
+  .bounce-cards {
+    position: relative;
+    width: 100%;
+    touch-action: pan-y;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .bounce-cards__card {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: var(--bounce-cards-w);
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    cursor: pointer;
+    border: var(--bounce-cards-border) solid var(--color-white);
+    border-radius: var(--radius-photo);
+    background: var(--color-line);
+    transform: translate(-50%, -50%) scale(0);
+    will-change: transform;
+  }
+
+  .bounce-cards__card img {
+    pointer-events: none;
+    user-select: none;
+  }
+}
+
+/* WarpText — chữ "kính cong" ở hero (ngoại lệ mục 15). Chữ DOM giữ chỗ & cho trình đọc màn hình;
+   canvas vẽ lại đúng vị trí chữ, chỉ ẩn chữ DOM khi canvas đã sẵn sàng. */
+@layer components {
+  .warp-text {
+    position: relative;
+  }
+
+  .warp-text__canvas {
+    position: absolute;
+    pointer-events: none;
+  }
+
+  .warp-text[data-warp-ready] > .warp-text__src {
+    opacity: 0;
+  }
+}
